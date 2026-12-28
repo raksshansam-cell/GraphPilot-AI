@@ -1,0 +1,146 @@
+[
+  {
+    "id": "bm_01",
+    "category": "direct_entity",
+    "question": "Where is AetherWorks Systems headquartered?",
+    "expected_entities": ["AetherWorks Systems", "Austin, Texas"],
+    "expected_docs": ["01_company_overview.md"],
+    "expected_path": [],
+    "answerable": true
+  },
+  {
+    "id": "bm_02",
+    "category": "direct_entity",
+    "question": "Which technologies does VaultGuard use?",
+    "expected_entities": ["VaultGuard", "Rust", "HashiCorp Vault"],
+    "expected_docs": ["04_product_specs.md"],
+    "expected_path": [],
+    "answerable": true
+  },
+  {
+    "id": "bm_03",
+    "category": "relationship",
+    "question": "Who manages Project Helios?",
+    "expected_entities": ["Maya Lin", "Project Helios"],
+    "expected_docs": ["03_team_responsibilities.md", "06_project_dependencies.csv"],
+    "expected_path": ["Maya Lin", "Project Helios"],
+    "answerable": true
+  },
+  {
+    "id": "bm_04",
+    "category": "relationship",
+    "question": "Which department developed PulseStream?",
+    "expected_entities": ["Platform Engineering", "PulseStream"],
+    "expected_docs": ["04_product_specs.md"],
+    "expected_path": ["Platform Engineering", "PulseStream"],
+    "answerable": true
+  },
+  {
+    "id": "bm_05",
+    "category": "relationship",
+    "question": "Which security policy governs Auth Service?",
+    "expected_entities": ["Auth Service", "Zero-Trust Access Policy"],
+    "expected_docs": ["07_security_policies.md"],
+    "expected_path": ["Auth Service", "Zero-Trust Access Policy"],
+    "answerable": true
+  },
+  {
+    "id": "bm_06",
+    "category": "two_hop",
+    "question": "Which technology is used by the project managed by Devon Brooks?",
+    "expected_entities": ["Devon Brooks", "Project Sentinel", "HashiCorp Vault"],
+    "expected_docs": ["03_team_responsibilities.md", "06_project_dependencies.csv"],
+    "expected_path": ["Devon Brooks", "Project Sentinel", "HashiCorp Vault"],
+    "answerable": true
+  },
+  {
+    "id": "bm_07",
+    "category": "two_hop",
+    "question": "Which service does the project managed by Maya Lin support via Apache Kafka?",
+    "expected_entities": ["Maya Lin", "Project Helios", "Apache Kafka", "Telemetry Gateway"],
+    "expected_docs": ["03_team_responsibilities.md", "06_project_dependencies.csv"],
+    "expected_path": ["Project Helios", "Apache Kafka", "Telemetry Gateway"],
+    "answerable": true
+  },
+  {
+    "id": "bm_08",
+    "category": "two_hop",
+    "question": "Which policy governs the database that Anomaly Engine depends on?",
+    "expected_entities": ["Anomaly Engine", "PostgreSQL", "Data Retention Policy"],
+    "expected_docs": ["05_cloud_infrastructure.md", "07_security_policies.md"],
+    "expected_path": ["Anomaly Engine", "PostgreSQL", "Data Retention Policy"],
+    "answerable": true
+  },
+  {
+    "id": "bm_09",
+    "category": "three_hop",
+    "question": "Trace how Maya Lin connects to the Zero-Trust Access Policy through Project Helios and Telemetry Gateway.",
+    "expected_entities": ["Maya Lin", "Project Helios", "Apache Kafka", "Telemetry Gateway", "Zero-Trust Access Policy"],
+    "expected_docs": ["03_team_responsibilities.md", "06_project_dependencies.csv", "07_security_policies.md"],
+    "expected_path": ["Maya Lin", "Project Helios", "Apache Kafka", "Telemetry Gateway", "Zero-Trust Access Policy"],
+    "answerable": true
+  },
+  {
+    "id": "bm_10",
+    "category": "three_hop",
+    "question": "Trace the dependency chain from Devon Brooks to Zero-Trust Access Policy via Project Sentinel and Auth Service.",
+    "expected_entities": ["Devon Brooks", "Project Sentinel", "HashiCorp Vault", "Auth Service", "Zero-Trust Access Policy"],
+    "expected_docs": ["03_team_responsibilities.md", "06_project_dependencies.csv", "07_security_policies.md"],
+    "expected_path": ["Devon Brooks", "Project Sentinel", "HashiCorp Vault", "Auth Service", "Zero-Trust Access Policy"],
+    "answerable": true
+  },
+  {
+    "id": "bm_11",
+    "category": "cross_document",
+    "question": "Which incident affected Telemetry Gateway and how was it remediated?",
+    "expected_entities": ["INC-2026-041", "Telemetry Gateway", "Apache Kafka", "Amazon EKS", "Project Helios"],
+    "expected_docs": ["09_incident_report_2026.md"],
+    "expected_path": ["INC-2026-041", "Telemetry Gateway"],
+    "answerable": true
+  },
+  {
+    "id": "bm_12",
+    "category": "cross_document",
+    "question": "Which external services integrate with or monitor VaultGuard and Telemetry Gateway?",
+    "expected_entities": ["VaultGuard", "Okta", "Telemetry Gateway", "Datadog"],
+    "expected_docs": ["04_product_specs.md", "08_deployment_runbook.md", "09_incident_report_2026.md"],
+    "expected_path": [],
+    "answerable": true
+  },
+  {
+    "id": "bm_13",
+    "category": "global_community",
+    "question": "Provide an overall summary of the engineering departments, core products, and security policies at AetherWorks Systems.",
+    "expected_entities": ["Platform Engineering", "Cloud Security", "Data Intelligence", "PulseStream", "VaultGuard"],
+    "expected_docs": ["01_company_overview.md", "02_org_structure.md", "07_security_policies.md"],
+    "expected_path": [],
+    "answerable": true
+  },
+  {
+    "id": "bm_14",
+    "category": "global_community",
+    "question": "What are the main themes in the cloud infrastructure and deployment architecture?",
+    "expected_entities": ["Amazon EKS", "Terraform", "ArgoCD", "GitHub Actions"],
+    "expected_docs": ["05_cloud_infrastructure.md", "08_deployment_runbook.md"],
+    "expected_path": [],
+    "answerable": true
+  },
+  {
+    "id": "bm_15",
+    "category": "unanswerable",
+    "question": "What is the annual salary of Maya Lin in 2026?",
+    "expected_entities": [],
+    "expected_docs": [],
+    "expected_path": [],
+    "answerable": false
+  },
+  {
+    "id": "bm_16",
+    "category": "unanswerable",
+    "question": "Which quantum encryption algorithm does AetherWorks Systems use in its Tokyo data center?",
+    "expected_entities": [],
+    "expected_docs": [],
+    "expected_path": [],
+    "answerable": false
+  }
+]
